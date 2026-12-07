@@ -39,6 +39,10 @@ public class BaseMedico extends Base implements CalcularPrecio{
     }
 
     @Override
+    public String getTipo(){
+        return "Medica";
+    }
+    @Override
     public String toString() {
         return super.toString() + "BaseMedico{" +
                 "cantidadMedicamentos=" + cantidadMedicamentos +

@@ -68,4 +68,7 @@ public class BaseInteligencia extends Base implements CalcularPrecio{
         }
         return 0;
     }
+    @Override public String getTipo(){
+        return "Inteligencia";
+    }
 }

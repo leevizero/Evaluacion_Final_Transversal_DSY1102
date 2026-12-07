@@ -3,7 +3,7 @@ package cl.duoc.evaluacion_final_transversal_dsy1102.evaluacion_final_transversa
 import java.time.LocalDate;
 import java.util.Date;
 
-public class Base {
+public abstract class Base {
     protected String codigo;
     protected int precioBase;
     protected String nombreBase;
@@ -13,6 +13,7 @@ public class Base {
     protected LocalDate fechaConstruccion;
 
     public Base (){
+        this.estadoConstruccion = "Planos Listos";
     }
 
     public Base(String codigo, int precioBase, String nombreBase, String estadoConstruccion, int cantidadNucleos, int cantidadArmamento, LocalDate fechaConstruccion) {
@@ -24,6 +25,7 @@ public class Base {
         this.cantidadArmamento = cantidadArmamento;
         this.fechaConstruccion = fechaConstruccion;
     }
+     public abstract String getTipo();
 
     public String getCodigo() {
         return codigo;
@@ -93,4 +95,6 @@ public class Base {
                 ", fechaConstruccion=" + fechaConstruccion +
                 '}';
     }
+
+
 }

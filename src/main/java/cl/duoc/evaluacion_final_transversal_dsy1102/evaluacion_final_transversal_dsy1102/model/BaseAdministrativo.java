@@ -27,7 +27,10 @@ public class BaseAdministrativo extends Base implements CalcularPrecio {
     public void setMaterialesConstruccion(String materialesConstruccion) {
         this.materialesConstruccion = materialesConstruccion;
     }
-
+    @Override
+    public String getTipo(){
+        return "Administrativo";
+    }
     @Override
     public String toString() {
         return super.toString() + "BaseAdministrativo{" +

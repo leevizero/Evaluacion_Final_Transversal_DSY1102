@@ -1,5 +1,5 @@
 package cl.duoc.evaluacion_final_transversal_dsy1102.evaluacion_final_transversal_dsy1102.model;
-import cl.duoc.evaluacion_final_transversal_dsy1102.evaluacion_final_transversal_dsy1102.model.Base;
+
 public class BaseCombate extends Base implements CalcularPrecio {
     private int cantidadAntiBalas;
     private int cantidadCascos;
@@ -13,6 +13,7 @@ public class BaseCombate extends Base implements CalcularPrecio {
         this.cantidadCascos = cantidadCascos;
         this.cantidadVisionNocturna = cantidadVisionNocturna;
     }
+
 
     public int getCantidadAntiBalas() {
         return cantidadAntiBalas;
@@ -54,4 +55,9 @@ public class BaseCombate extends Base implements CalcularPrecio {
         }
         return 0;
     }
+    @Override
+    public String getTipo(){
+        return "Combate";
+    }
+
 }
