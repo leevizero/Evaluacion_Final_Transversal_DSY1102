@@ -139,7 +139,7 @@
                         <id>default-cli</id>
                         <configuration>
                             <mainClass>
-                                cl.duoc.evaluacion_final_transversal_dsy1102.evaluacion_final_transversal_dsy1102/cl.duoc.evaluacion_final_transversal_dsy1102.evaluacion_final_transversal_dsy1102.App
+                                cl.duoc.evaluacion_final_transversal_dsy1102.evaluacion_final_transversal_dsy1102/cl.duoc.MSF.App
                             </mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>

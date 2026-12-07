@@ -1,5 +1,5 @@
-package cl.duoc.evaluacion_final_transversal_dsy1102.evaluacion_final_transversal_dsy1102.model;
-import cl.duoc.evaluacion_final_transversal_dsy1102.evaluacion_final_transversal_dsy1102.model.Base;
+package cl.duoc.MSF.model;
+
 public class BaseAdministrativo extends Base implements CalcularPrecio {
     private int capacidadComedor;
     private String materialesConstruccion;

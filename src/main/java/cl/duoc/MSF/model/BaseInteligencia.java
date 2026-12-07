@@ -1,7 +1,4 @@
-package cl.duoc.evaluacion_final_transversal_dsy1102.evaluacion_final_transversal_dsy1102.model;
-import cl.duoc.evaluacion_final_transversal_dsy1102.evaluacion_final_transversal_dsy1102.model.Base;
-
-import java.io.Serializable;
+package cl.duoc.MSF.model;
 
 public class BaseInteligencia extends Base implements CalcularPrecio{
     private int cantidadComputadores;

@@ -1,4 +1,4 @@
-package cl.duoc.evaluacion_final_transversal_dsy1102.evaluacion_final_transversal_dsy1102.utils;
+package cl.duoc.MSF.utils;
 
 import java.sql.Connection;
 import java.sql.DriverManager;

@@ -1,4 +1,4 @@
-package cl.duoc.evaluacion_final_transversal_dsy1102.evaluacion_final_transversal_dsy1102.model;
+package cl.duoc.MSF.model;
 
 public class BaseCombate extends Base implements CalcularPrecio {
     private int cantidadAntiBalas;

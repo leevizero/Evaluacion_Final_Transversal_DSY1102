@@ -1,4 +1,4 @@
-package cl.duoc.evaluacion_final_transversal_dsy1102.evaluacion_final_transversal_dsy1102.model;
+package cl.duoc.MSF.model;
 
 public class Proveedor {
     private String rutEmpresa;

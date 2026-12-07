@@ -1,4 +1,0 @@
-package cl.duoc.evaluacion_final_transversal_dsy1102.evaluacion_final_transversal_dsy1102.repository;
-
-public class BaseRepository {
-}

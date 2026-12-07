@@ -1,4 +1,4 @@
-package cl.duoc.evaluacion_final_transversal_dsy1102.evaluacion_final_transversal_dsy1102.model;
+package cl.duoc.MSF.model;
 
 import java.time.LocalDate;
 import java.util.Date;
