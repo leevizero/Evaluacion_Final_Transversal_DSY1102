@@ -2,6 +2,7 @@ package cl.duoc.evaluacion_final_transversal_dsy1102.evaluacion_final_transversa
 import cl.duoc.evaluacion_final_transversal_dsy1102.evaluacion_final_transversal_dsy1102.model.Base;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 
 public class BaseInteligencia extends Base implements CalcularPrecio{
     private int cantidadComputadores;
@@ -12,7 +13,8 @@ public class BaseInteligencia extends Base implements CalcularPrecio{
     public BaseInteligencia() {
     }
 
-    public BaseInteligencia(int cantidadComputadores, int cantidadEspias, int cantidadRadios, int cantidadAntenas) {
+    public BaseInteligencia(String codigo, int precioBase, String nombreBase, String estadoConstruccion, int cantidadNucleos, int cantidadArmamento, LocalDate fechaConstruccion, Proveedor proveedor, int cantidadComputadores, int cantidadEspias, int cantidadRadios, int cantidadAntenas) {
+        super(codigo, precioBase, nombreBase, estadoConstruccion, cantidadNucleos, cantidadArmamento, fechaConstruccion, proveedor);
         this.cantidadComputadores = cantidadComputadores;
         this.cantidadEspias = cantidadEspias;
         this.cantidadRadios = cantidadRadios;

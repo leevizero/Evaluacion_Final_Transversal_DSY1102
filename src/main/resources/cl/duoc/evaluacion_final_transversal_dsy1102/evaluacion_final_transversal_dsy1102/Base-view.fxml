@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="900.0" prefWidth="1250.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.evaluacion_final_transversal_dsy1102.evaluacion_final_transversal_dsy1102.controlador.BaseController">
+
+    <top>
+        <HBox alignment="CENTER">
+            <padding>
+                <Insets bottom="15" top="15" />
+            </padding>
+
+            <Label fx:id="labelTitulo" style="-fx-font-size: 24px; -fx-font-weight: bold;" text="Sistema de Gestión de Bases - MSF" />
+        </HBox>
+    </top>
+
+    <left>
+      <ScrollPane>
+         <content>
+              <VBox prefWidth="300.0" spacing="5.0">
+      
+                  <padding>
+                      <Insets bottom="10" left="20" right="20" top="10" />
+                  </padding>
+      
+                  <Label fx:id="labelCodigo" text="Código" />
+                  <TextField fx:id="textFieldCodigo" promptText="Ej. CMB-150" />
+      
+                  <Label fx:id="labelNombreBase" text="Nombre de base" />
+                  <TextField fx:id="textFieldNombreBase" />
+      
+                  <Label fx:id="labelCantidadSoldados" text="Cantidad de soldados" />
+                  <TextField fx:id="textFieldCantidadSoldados" />
+      
+                  <Label fx:id="labelFechaConstruccion" text="Fecha construcción (AAAA-MM-DD)" />
+                  <TextField fx:id="textFieldFechaConstruccion" promptText="2026-12-07" />
+      
+                  <Label fx:id="labelCantidadArmamento" text="Cantidad de armamento" />
+                  <TextField fx:id="textFieldCantidadArmamento" />
+      
+                  <Label fx:id="labelPrecioBase" text="Precio base" />
+                  <TextField fx:id="textFieldPrecioBase" />
+      
+                  <Label fx:id="labelEstadoConstruccion" text="Estado de construcción" />
+                  <ComboBox fx:id="comboBoxEstadoConstruccion" maxWidth="Infinity" promptText="Seleccione estado" />
+      
+                  <Label fx:id="labelProveedor" text="Proveedor" />
+                  <ComboBox fx:id="comboBoxProveedor" maxWidth="Infinity" promptText="Seleccione proveedor" />
+      
+                  <Label fx:id="labelTipo" text="Tipo de base" />
+                  <ComboBox fx:id="comboBoxTipo" maxWidth="Infinity" promptText="Seleccione tipo" />
+      
+                  <Separator />
+      
+                  <VBox fx:id="vboxCombate" spacing="5.0">
+                      <Label fx:id="labelAntiBalas" text="Chalecos antibalas" />
+                      <TextField fx:id="textFieldAntiBalas" />
+      
+                      <Label fx:id="labelCascos" text="Cascos" />
+                      <TextField fx:id="textFieldCascos" />
+      
+                      <Label fx:id="labelVisionNocturna" text="Visión nocturna" />
+                      <TextField fx:id="textFieldVisionNocturna" />
+                  </VBox>
+      
+                  <Separator />
+      
+                  <VBox fx:id="vboxMedico" spacing="5.0">
+                      <Label fx:id="labelMedicamentos" text="Cantidad medicamentos" />
+                      <TextField fx:id="textFieldMedicamentos" />
+      
+                      <Label fx:id="labelCapacidadAtencion" text="Capacidad atención" />
+                      <TextField fx:id="textFieldCapacidadAtencion" />
+      
+                      <Label fx:id="labelMaquinasOxigeno" text="Máquinas de oxígeno" />
+                      <TextField fx:id="textFieldMaquinasOxigeno" />
+                  </VBox>
+      
+                  <Separator />
+      
+                  <VBox fx:id="vboxAdministrativo" spacing="5.0">
+                      <Label fx:id="labelCapacidadComedor" text="Capacidad comedor" />
+                      <TextField fx:id="textFieldCapacidadComedor" />
+      
+                      <Label fx:id="labelMaterialesConstruccion" text="Materiales construcción" />
+                      <TextField fx:id="textFieldMaterialesConstruccion" />
+                  </VBox>
+      
+                  <Separator />
+      
+                  <VBox fx:id="vboxInteligencia" spacing="5.0">
+                      <Label fx:id="labelComputadores" text="Cantidad computadores" />
+                      <TextField fx:id="textFieldComputadores" />
+      
+                      <Label fx:id="labelEspias" text="Cantidad espías" />
+                      <TextField fx:id="textFieldEspias" />
+      
+                      <Label fx:id="labelRadios" text="Cantidad radios" />
+                      <TextField fx:id="textFieldRadios" />
+      
+                      <Label fx:id="labelAntenas" text="Cantidad antenas" />
+                      <TextField fx:id="textFieldAntenas" />
+                  </VBox>
+      
+                  <Separator />
+      
+                  <HBox alignment="CENTER" spacing="10">
+                      <Button fx:id="buttonRegistrar" maxWidth="Infinity" onAction="#registrarBase" text="Registrar" HBox.hgrow="ALWAYS" />
+                      <Button fx:id="buttonModificar" maxWidth="Infinity" onAction="#modificarBase" text="Modificar" HBox.hgrow="ALWAYS" />
+                  </HBox>
+      
+                  <HBox alignment="CENTER" spacing="10">
+                      <Button fx:id="buttonEliminar" maxWidth="Infinity" onAction="#eliminarBase" text="Eliminar" HBox.hgrow="ALWAYS" />
+                      <Button fx:id="buttonLimpiar" maxWidth="Infinity" onAction="#limpiar" text="Limpiar" HBox.hgrow="ALWAYS" />
+                  </HBox>
+      
+              </VBox>
+         </content>
+      </ScrollPane>
+    </left>
+
+    <center>
+        <VBox spacing="15.0">
+
+            <padding>
+                <Insets bottom="10" left="10" right="20" top="10" />
+            </padding>
+
+            <Label fx:id="labelListadoBases" style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Listado de bases" />
+
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label fx:id="labelBuscarCodigo" text="Código" />
+                <TextField fx:id="textFieldBuscarCodigo" promptText="Ingrese código" HBox.hgrow="ALWAYS" />
+                <Button fx:id="buttonBuscar" onAction="#buscarBase" text="Buscar" />
+                <Button fx:id="buttonListar" onAction="#listarTodasBases" text="Listar todos" />
+            </HBox>
+
+            <TableView fx:id="tableViewBases" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="tableColumnCodigo" prefWidth="85" text="Código" />
+                    <TableColumn fx:id="tableColumnTipo" prefWidth="105" text="Tipo" />
+                    <TableColumn fx:id="tableColumnNombreBase" prefWidth="130" text="Nombre" />
+                    <TableColumn fx:id="tableColumnProveedor" prefWidth="150" text="Proveedor" />
+                    <TableColumn fx:id="tableColumnCantidadNucleos" prefWidth="80" text="Soldados" />
+                    <TableColumn fx:id="tableColumnCantidadArmamento" prefWidth="85" text="Armamento" />
+                    <TableColumn fx:id="tableColumnFechaConstruccion" prefWidth="95" text="Fecha" />
+                    <TableColumn fx:id="tableColumnEstadoConstruccion" prefWidth="115" text="Estado" />
+                    <TableColumn fx:id="tableColumnPrecioBase" prefWidth="90" text="Precio Base" />
+                    <TableColumn fx:id="tableColumnPrecioFinal" prefWidth="95" text="Precio Final" />
+                </columns>
+            </TableView>
+
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="20">
+
+            <padding>
+                <Insets bottom="15" left="20" right="20" top="15" />
+            </padding>
+
+            <Label fx:id="labelMensaje" text="Sistema preparado" />
+
+            <Region HBox.hgrow="ALWAYS" />
+
+            <Label fx:id="labelTotalBases" text="Total de bases:" />
+            <Label fx:id="labelCantidadBases" text="0" />
+
+        </HBox>
+    </bottom>
+
+</BorderPane>

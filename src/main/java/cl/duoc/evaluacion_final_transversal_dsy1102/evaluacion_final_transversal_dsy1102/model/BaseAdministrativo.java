@@ -1,5 +1,8 @@
 package cl.duoc.evaluacion_final_transversal_dsy1102.evaluacion_final_transversal_dsy1102.model;
 import cl.duoc.evaluacion_final_transversal_dsy1102.evaluacion_final_transversal_dsy1102.model.Base;
+
+import java.time.LocalDate;
+
 public class BaseAdministrativo extends Base implements CalcularPrecio {
     private int capacidadComedor;
     private String materialesConstruccion;
@@ -7,7 +10,8 @@ public class BaseAdministrativo extends Base implements CalcularPrecio {
     public BaseAdministrativo() {
     }
 
-    public BaseAdministrativo(int capacidadComedor, String materialesConstruccion) {
+    public BaseAdministrativo(String codigo, int precioBase, String nombreBase, String estadoConstruccion, int cantidadNucleos, int cantidadArmamento, LocalDate fechaConstruccion, Proveedor proveedor, int capacidadComedor, String materialesConstruccion) {
+        super(codigo, precioBase, nombreBase, estadoConstruccion, cantidadNucleos, cantidadArmamento, fechaConstruccion, proveedor);
         this.capacidadComedor = capacidadComedor;
         this.materialesConstruccion = materialesConstruccion;
     }
