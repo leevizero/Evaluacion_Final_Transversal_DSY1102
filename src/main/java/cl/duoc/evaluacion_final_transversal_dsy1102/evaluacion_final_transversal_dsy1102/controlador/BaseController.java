@@ -474,13 +474,11 @@ public class BaseController {
     }
 
     @FXML protected void listarTodasBases() {
-
         cargarTabla();
 
     }
 
     @FXML protected void limpiar() {
-
         limpiarFormulario();
 
     }
