@@ -1,5 +1,7 @@
 package cl.duoc.MSF.model;
 
+import java.time.LocalDate;
+
 public class BaseMedico extends Base implements CalcularPrecio{
     private int cantidadMedicamentos;
     private int capacidadAtencion;
@@ -8,7 +10,8 @@ public class BaseMedico extends Base implements CalcularPrecio{
     public BaseMedico() {
     }
 
-    public BaseMedico(int cantidadMedicamentos, int capacidadAtencion, int cantidadMaquinasOxigeno) {
+    public BaseMedico(String codigo, int precioBase, String nombreBase, String estadoConstruccion, int cantidadNucleos, int cantidadArmamento, LocalDate fechaConstruccion, Proveedor proveedor, int cantidadMedicamentos, int capacidadAtencion, int cantidadMaquinasOxigeno) {
+        super(codigo, precioBase, nombreBase, estadoConstruccion, cantidadNucleos, cantidadArmamento, fechaConstruccion, proveedor);
         this.cantidadMedicamentos = cantidadMedicamentos;
         this.capacidadAtencion = capacidadAtencion;
         this.cantidadMaquinasOxigeno = cantidadMaquinasOxigeno;

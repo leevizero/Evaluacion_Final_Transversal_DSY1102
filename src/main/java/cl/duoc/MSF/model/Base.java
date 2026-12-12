@@ -3,7 +3,7 @@ package cl.duoc.MSF.model;
 import java.time.LocalDate;
 import java.util.Date;
 
-public abstract class Base {
+public abstract class Base implements CalcularPrecio {
     protected String codigo;
     protected int precioBase;
     protected String nombreBase;
@@ -11,12 +11,13 @@ public abstract class Base {
     protected int cantidadNucleos;
     protected int cantidadArmamento;
     protected LocalDate fechaConstruccion;
+    protected Proveedor proveedor;
 
     public Base (){
         this.estadoConstruccion = "Planos Listos";
     }
 
-    public Base(String codigo, int precioBase, String nombreBase, String estadoConstruccion, int cantidadNucleos, int cantidadArmamento, LocalDate fechaConstruccion) {
+    public Base(String codigo, int precioBase, String nombreBase, String estadoConstruccion, int cantidadNucleos, int cantidadArmamento, LocalDate fechaConstruccion, Proveedor proveedor) {
         this.codigo = codigo;
         this.precioBase = precioBase;
         this.nombreBase = nombreBase;
@@ -24,6 +25,7 @@ public abstract class Base {
         this.cantidadNucleos = cantidadNucleos;
         this.cantidadArmamento = cantidadArmamento;
         this.fechaConstruccion = fechaConstruccion;
+        this.proveedor =  proveedor;
     }
      public abstract String getTipo();
 
@@ -83,6 +85,13 @@ public abstract class Base {
         this.fechaConstruccion = fechaConstruccion;
     }
 
+    public Proveedor getProveedor() {
+        return proveedor;
+    }
+    public void setProveedor(Proveedor proveedor) {
+        this.proveedor = proveedor;
+    }
+
     @Override
     public String toString() {
         return "Base{" +
@@ -93,8 +102,8 @@ public abstract class Base {
                 ", cantidadNucleos=" + cantidadNucleos +
                 ", cantidadArmamento=" + cantidadArmamento +
                 ", fechaConstruccion=" + fechaConstruccion +
+                ", proveedor=" + proveedor +
                 '}';
     }
-
 
 }
