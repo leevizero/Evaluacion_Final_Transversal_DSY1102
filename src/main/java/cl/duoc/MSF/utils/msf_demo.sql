@@ -53,3 +53,7 @@ CREATE TABLE base_inteligencia (
     cantidad_antenas INT NOT NULL,
     CONSTRAINT fk_inteligencia_base FOREIGN KEY (codigo) REFERENCES base(codigo) ON DELETE CASCADE
 );
+INSERT INTO msf_db.proveedores VALUES('76123451K', 'Defensa Táctica Sur SpA', 'contacto@defensasur.cl', '987654321', 'Armamento');
+INSERT INTO msf_db.proveedores VALUES('772345674', 'Insumos Médicos Global Ltda', 'ventas@insumosglobal.cl', '912345678', 'Salud');
+INSERT INTO msf_db.proveedores VALUES('783456788', 'Constructora Bastión Ltda', 'obras@bastion.cl', '945678912', 'Infraestructura');
+INSERT INTO msf_db.proveedores VALUES('794567891', 'Ingeniería y Telecom Pacífico', 'proyectos@telecompacifico.cl', '956781234', 'Telecomunicaciones');

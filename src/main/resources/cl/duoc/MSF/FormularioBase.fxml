@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="640.0" prefWidth="520.0" stylesheets="@estilos.css"
+            xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.MSF.controlador.FormularioBaseController">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" styleClass="header-bar">
+            <Label fx:id="labelTituloFormulario" styleClass="header-title" text="Registro de Base" />
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true">
+            <content>
+                <VBox spacing="8.0">
+                    <padding>
+                        <Insets bottom="15" left="20" right="20" top="15" />
+                    </padding>
+
+                    <Label text="Código (Formato AAA-000)" />
+                    <TextField fx:id="textFieldCodigo" promptText="Ej. CMB-150" />
+
+                    <Label text="Nombre de base" />
+                    <TextField fx:id="textFieldNombreBase" />
+
+                    <Label text="Cantidad de soldados" />
+                    <TextField fx:id="textFieldCantidadSoldados" />
+
+                    <Label text="Fecha construcción (AAAA-MM-DD)" />
+                    <TextField fx:id="textFieldFechaConstruccion" promptText="2026-12-11" />
+
+                    <Label text="Cantidad de armamento" />
+                    <TextField fx:id="textFieldCantidadArmamento" />
+
+                    <Label text="Precio base" />
+                    <TextField fx:id="textFieldPrecioBase" />
+
+                    <Label text="Estado de construcción" />
+                    <ComboBox fx:id="comboBoxEstadoConstruccion" maxWidth="Infinity" promptText="Seleccione estado" />
+
+                    <Label text="Proveedor asociado" />
+                    <HBox spacing="8.0">
+                        <ComboBox fx:id="comboBoxProveedor" maxWidth="Infinity" promptText="Seleccione proveedor" HBox.hgrow="ALWAYS" />
+                        <Button fx:id="buttonToggleProveedor" onAction="#togglePanelProveedor" styleClass="button-secondary" text="+ Nuevo" />
+                    </HBox>
+
+                    <!-- Subpanel para registrar proveedor nuevo en el momento (RF1) -->
+                    <VBox fx:id="vboxNuevoProveedor" managed="false" spacing="6.0" styleClass="card-panel" visible="false">
+                        <Label styleClass="section-title" text="Registrar Nuevo Proveedor" />
+                        <TextField fx:id="textFieldRutProveedor" promptText="RUT sin puntos ni guion (Ej. 76123451K)" />
+                        <TextField fx:id="textFieldNombreProveedor" promptText="Nombre o razón social" />
+                        <TextField fx:id="textFieldCorreoProveedor" promptText="Correo electrónico" />
+                        <TextField fx:id="textFieldTelefonoProveedor" promptText="Teléfono (9 dígitos)" />
+                        <TextField fx:id="textFieldRubroProveedor" promptText="Rubro (Ej. Armamento, Salud)" />
+                        <Button onAction="#guardarNuevoProveedor" text="Guardar Proveedor" />
+                    </VBox>
+
+                    <Label text="Tipo de base" />
+                    <ComboBox fx:id="comboBoxTipo" maxWidth="Infinity" promptText="Seleccione tipo" />
+
+                    <Separator />
+
+                    <VBox fx:id="vboxCombate" spacing="5.0">
+                        <Label text="Chalecos antibalas" />
+                        <TextField fx:id="textFieldAntiBalas" />
+                        <Label text="Cascos" />
+                        <TextField fx:id="textFieldCascos" />
+                        <Label text="Visión nocturna" />
+                        <TextField fx:id="textFieldVisionNocturna" />
+                    </VBox>
+
+                    <VBox fx:id="vboxMedico" spacing="5.0">
+                        <Label text="Cantidad medicamentos" />
+                        <TextField fx:id="textFieldMedicamentos" />
+                        <Label text="Capacidad atención" />
+                        <TextField fx:id="textFieldCapacidadAtencion" />
+                        <Label text="Máquinas de oxígeno" />
+                        <TextField fx:id="textFieldMaquinasOxigeno" />
+                    </VBox>
+
+                    <VBox fx:id="vboxAdministrativo" spacing="5.0">
+                        <Label text="Capacidad comedor" />
+                        <TextField fx:id="textFieldCapacidadComedor" />
+                        <Label text="Materiales construcción" />
+                        <TextField fx:id="textFieldMaterialesConstruccion" />
+                    </VBox>
+
+                    <VBox fx:id="vboxInteligencia" spacing="5.0">
+                        <Label text="Cantidad computadores" />
+                        <TextField fx:id="textFieldComputadores" />
+                        <Label text="Cantidad espías" />
+                        <TextField fx:id="textFieldEspias" />
+                        <Label text="Cantidad radios" />
+                        <TextField fx:id="textFieldRadios" />
+                        <Label text="Cantidad antenas" />
+                        <TextField fx:id="textFieldAntenas" />
+                    </VBox>
+
+                    <Label fx:id="labelMensajeForm" styleClass="error-label" wrapText="true" />
+
+                    <HBox spacing="10.0">
+                        <Button fx:id="buttonGuardar" maxWidth="Infinity" onAction="#guardarBase" text="Guardar Base" HBox.hgrow="ALWAYS" />
+                        <Button maxWidth="Infinity" onAction="#cancelar" styleClass="button-secondary" text="Cancelar" HBox.hgrow="ALWAYS" />
+                    </HBox>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>

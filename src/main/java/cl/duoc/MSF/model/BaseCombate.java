@@ -54,9 +54,9 @@ public class BaseCombate extends Base implements CalcularPrecio {
     @Override
     public double calcularPrecioFinal() {
         if (cantidadAntiBalas>6){
-            return super.precioBase+20000;
+            return getPrecioBase()+20000;
         }
-        return 0;
+        return getPrecioBase();
     }
     @Override
     public String getTipo(){

@@ -45,8 +45,8 @@ public class BaseAdministrativo extends Base implements CalcularPrecio {
     @Override
     public double calcularPrecioFinal() {
         if (capacidadComedor>200){
-            return super.precioBase + 30000;
+            return getPrecioBase() + 30000;
         }
-        return 0;
+        return getPrecioBase();
     }
 }

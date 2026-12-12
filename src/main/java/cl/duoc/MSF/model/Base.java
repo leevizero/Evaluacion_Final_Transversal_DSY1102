@@ -1,20 +1,19 @@
 package cl.duoc.MSF.model;
 
 import java.time.LocalDate;
-import java.util.Date;
 
 public abstract class Base implements CalcularPrecio {
-    protected String codigo;
-    protected int precioBase;
-    protected String nombreBase;
-    protected String estadoConstruccion;
-    protected int cantidadNucleos;
-    protected int cantidadArmamento;
-    protected LocalDate fechaConstruccion;
-    protected Proveedor proveedor;
+    private String codigo;
+    private int precioBase;
+    private String nombreBase;
+    private String estadoConstruccion;
+    private int cantidadNucleos;
+    private int cantidadArmamento;
+    private LocalDate fechaConstruccion;
+    private Proveedor proveedor;
 
-    public Base (){
-        this.estadoConstruccion = "Planos Listos";
+    public Base() {
+        this.estadoConstruccion = "Planos listos";
     }
 
     public Base(String codigo, int precioBase, String nombreBase, String estadoConstruccion, int cantidadNucleos, int cantidadArmamento, LocalDate fechaConstruccion, Proveedor proveedor) {
@@ -25,85 +24,49 @@ public abstract class Base implements CalcularPrecio {
         this.cantidadNucleos = cantidadNucleos;
         this.cantidadArmamento = cantidadArmamento;
         this.fechaConstruccion = fechaConstruccion;
-        this.proveedor =  proveedor;
-    }
-     public abstract String getTipo();
-
-    public String getCodigo() {
-        return codigo;
-    }
-
-    public void setCodigo(String codigo) {
-        this.codigo = codigo;
-    }
-
-    public int getPrecioBase() {
-        return precioBase;
-    }
-
-    public void setPrecioBase(int precioBase) {
-        this.precioBase = precioBase;
-    }
-
-    public String getNombreBase() {
-        return nombreBase;
-    }
-
-    public void setNombreBase(String nombreBase) {
-        this.nombreBase = nombreBase;
-    }
-
-    public String getEstadoConstruccion() {
-        return estadoConstruccion;
-    }
-
-    public void setEstadoConstruccion(String estadoConstruccion) {
-        this.estadoConstruccion = estadoConstruccion;
-    }
-
-    public int getCantidadNucleos() {
-        return cantidadNucleos;
-    }
-
-    public void setCantidadNucleos(int cantidadNucleos) {
-        this.cantidadNucleos = cantidadNucleos;
-    }
-
-    public int getCantidadArmamento() {
-        return cantidadArmamento;
-    }
-
-    public void setCantidadArmamento(int cantidadArmamento) {
-        this.cantidadArmamento = cantidadArmamento;
-    }
-
-    public LocalDate getFechaConstruccion() {
-        return fechaConstruccion;
-    }
-
-    public void setFechaConstruccion(LocalDate fechaConstruccion) {
-        this.fechaConstruccion = fechaConstruccion;
-    }
-
-    public Proveedor getProveedor() {
-        return proveedor;
-    }
-    public void setProveedor(Proveedor proveedor) {
         this.proveedor = proveedor;
     }
 
-    @Override
-    public String toString() {
-        return "Base{" +
-                "codigo='" + codigo + '\'' +
-                ", precioBase=" + precioBase +
-                ", nombreBase='" + nombreBase + '\'' +
-                ", estadoConstruccion='" + estadoConstruccion + '\'' +
-                ", cantidadNucleos=" + cantidadNucleos +
-                ", cantidadArmamento=" + cantidadArmamento +
-                ", fechaConstruccion=" + fechaConstruccion +
-                ", proveedor=" + proveedor +
-                '}';
+    public abstract String getTipo();
+
+    public double calcularPrecioFinal(double porcentajeDescuento) {
+        double total = calcularPrecioFinal();
+        if (porcentajeDescuento > 0 && porcentajeDescuento <= 100) {
+            return total - (total * (porcentajeDescuento / 100.0));
+        }
+        return total;
     }
 
+    public double getPrecioFinal() {
+        return calcularPrecioFinal();
+    }
+
+    public String getCodigo() { return codigo; }
+    public void setCodigo(String codigo) { this.codigo = codigo; }
+
+    public int getPrecioBase() { return precioBase; }
+    public void setPrecioBase(int precioBase) { this.precioBase = precioBase; }
+
+    public String getNombreBase() { return nombreBase; }
+    public void setNombreBase(String nombreBase) { this.nombreBase = nombreBase; }
+
+    public String getEstadoConstruccion() { return estadoConstruccion; }
+    public void setEstadoConstruccion(String estadoConstruccion) { this.estadoConstruccion = estadoConstruccion; }
+
+    public int getCantidadNucleos() { return cantidadNucleos; }
+    public void setCantidadNucleos(int cantidadNucleos) { this.cantidadNucleos = cantidadNucleos; }
+
+    public int getCantidadArmamento() { return cantidadArmamento; }
+    public void setCantidadArmamento(int cantidadArmamento) { this.cantidadArmamento = cantidadArmamento; }
+
+    public LocalDate getFechaConstruccion() { return fechaConstruccion; }
+    public void setFechaConstruccion(LocalDate fechaConstruccion) { this.fechaConstruccion = fechaConstruccion; }
+
+    public Proveedor getProveedor() { return proveedor; }
+    public void setProveedor(Proveedor proveedor) { this.proveedor = proveedor; }
+
+    @Override
+    public String toString() {
+        return codigo + " - " + nombreBase;
+    }
 }

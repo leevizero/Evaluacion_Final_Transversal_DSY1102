@@ -1,0 +1,103 @@
+.root {
+    -fx-background-color: #EDF1EE;
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-font-size: 13px;
+}
+
+.header-bar {
+    -fx-background-color: #1E2623;
+    -fx-padding: 14 20 14 20;
+}
+
+.header-title {
+    -fx-text-fill: #E6ECE8;
+    -fx-font-size: 21px;
+    -fx-font-weight: bold;
+}
+
+.section-title {
+    -fx-text-fill: #24332C;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.card-panel {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #C5D0C9;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 12;
+}
+
+.button {
+    -fx-background-color: #355245;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-background-radius: 4;
+    -fx-padding: 7 14 7 14;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #273D33;
+}
+
+.button-danger {
+    -fx-background-color: #8C2D2D;
+}
+
+.button-danger:hover {
+    -fx-background-color: #6E2121;
+}
+
+.button-secondary {
+    -fx-background-color: #5C6B64;
+}
+
+.button-secondary:hover {
+    -fx-background-color: #46524C;
+}
+
+.text-field, .combo-box {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #AEBDB4;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 5 8 5 8;
+}
+
+.text-field:focused, .combo-box:focused {
+    -fx-border-color: #355245;
+    -fx-border-width: 1.5;
+}
+
+.table-view {
+    -fx-border-color: #C5D0C9;
+    -fx-background-color: #FFFFFF;
+}
+
+.table-view .column-header {
+    -fx-background-color: #2B3832;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #355245;
+    -fx-text-fill: #FFFFFF;
+}
+
+.status-bar {
+    -fx-background-color: #DCE3DF;
+    -fx-border-color: #C5D0C9;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 10 20 10 20;
+}
+
+.error-label {
+    -fx-text-fill: #9E2A2B;
+    -fx-font-weight: bold;
+}

@@ -60,4 +60,16 @@ public class Proveedor {
     public String toString(){
         return nombreProveedor + "( " + rutEmpresa + ")";
     }
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Proveedor proveedor = (Proveedor) o;
+        return rutEmpresa != null && rutEmpresa.equalsIgnoreCase(proveedor.rutEmpresa);
+    }
+
+    @Override
+    public int hashCode() {
+        return rutEmpresa != null ? rutEmpresa.toUpperCase().hashCode() : 0;
+    }
 }

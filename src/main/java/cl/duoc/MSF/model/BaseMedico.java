@@ -43,7 +43,7 @@ public class BaseMedico extends Base implements CalcularPrecio{
 
     @Override
     public String getTipo(){
-        return "Medica";
+        return "Médica";
     }
     @Override
     public String toString() {
@@ -57,8 +57,8 @@ public class BaseMedico extends Base implements CalcularPrecio{
     @Override
     public double calcularPrecioFinal() {
         if (cantidadMedicamentos >= 20){
-             return super.precioBase + 15000;
+             return getPrecioBase() + 15000;
         }
-        return 0;
+        return getPrecioBase();
     }
 }

@@ -64,9 +64,9 @@ public class BaseInteligencia extends Base implements CalcularPrecio{
     @Override
     public double calcularPrecioFinal() {
         if (cantidadAntenas>4){
-            return super.precioBase + 50000;
+            return getPrecioBase() + 50000;
         }
-        return 0;
+        return getPrecioBase();
     }
     @Override public String getTipo(){
         return "Inteligencia";
