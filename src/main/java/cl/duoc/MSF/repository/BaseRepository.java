@@ -79,11 +79,17 @@ public class BaseRepository {
     }
 
 
-    private int contarBasesActivasPorTipo(Connection cone, String tipoBase) throws SQLException {
+    private int contarBasesActivasPorTipo(Connection cone, String tipoBase, String codigoExcluir) throws SQLException {
         // Variante R3: cuenta las bases del tipo que NO están en el último estado ("Base construida")
-        String sql = "SELECT COUNT(*) FROM base WHERE tipo_base = ? AND estado_construccion <> 'Base construida'";
+        String sql = (codigoExcluir == null)
+                ? "SELECT COUNT(*) FROM base WHERE tipo_base = ? AND estado_construccion <> 'Base construida'"
+                : "SELECT COUNT(*) FROM base WHERE tipo_base = ? AND estado_construccion <> 'Base construida' AND codigo <> ?";
+
         try (PreparedStatement ps = cone.prepareStatement(sql)) {
             ps.setString(1, tipoBase);
+            if (codigoExcluir != null) {
+                ps.setString(2, codigoExcluir);
+            }
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     return rs.getInt(1);
@@ -93,8 +99,8 @@ public class BaseRepository {
         return 0;
     }
 
-    private void validarCapacidadPorTipo(Connection cone, String tipo) throws SQLException {
-        int activas = contarBasesActivasPorTipo(cone, tipo);
+    private void validarCapacidadPorTipo(Connection cone, String tipo, String codigoExcluir) throws SQLException {
+        int activas = contarBasesActivasPorTipo(cone, tipo, codigoExcluir);
         int maximo = switch (tipo) {
             case "Combate" -> MAX_COMBATE;
             case "Médica" -> MAX_MEDICA;
@@ -115,7 +121,7 @@ public class BaseRepository {
 
         try {
             cone = conexion.getCone();
-            validarCapacidadPorTipo(cone, b.getTipo());
+            validarCapacidadPorTipo(cone, b.getTipo(),null);
 
             cone.setAutoCommit(false);
 
@@ -180,7 +186,9 @@ public class BaseRepository {
                     return false;
                 }
             }
-
+            if (!"Base construida".equals(b.getEstadoConstruccion())) {
+                validarCapacidadPorTipo(cone, b.getTipo(), b.getCodigo());
+            }
             if (actualizarTablaHija(cone, b)) {
                 cone.commit();
                 return true;
