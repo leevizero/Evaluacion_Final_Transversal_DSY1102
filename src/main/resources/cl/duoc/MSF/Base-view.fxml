@@ -23,6 +23,7 @@
             <HBox alignment="CENTER_LEFT" spacing="10.0">
                 <Label styleClass="section-title" text="Listado de Bases Operativas" />
                 <Region HBox.hgrow="ALWAYS" />
+                <Button fx:id="buttonGestionarProveedores" onAction="#abrirGestionProveedores" styleClass="button-secondary" text="Gestionar Proveedores" />
                 <Button fx:id="buttonNuevaBase" onAction="#abrirFormularioNuevo" text="+ Nueva Base" />
                 <Button fx:id="buttonEditarBase" onAction="#abrirFormularioEditar" styleClass="button-secondary" text="Editar Seleccionada" />
                 <Button fx:id="buttonEliminar" onAction="#eliminarBase" styleClass="button-danger" text="Eliminar" />

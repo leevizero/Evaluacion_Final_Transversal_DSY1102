@@ -164,6 +164,27 @@ public class BaseController {
             }
         }
     }
+    @FXML
+    protected void abrirGestionProveedores() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/cl/duoc/MSF/Proveedores-view.fxml"));
+            Parent root = loader.load();
+
+            ProveedoresController provController = loader.getController();
+            provController.inicializarDatos(repository);
+
+            Stage stage = new Stage();
+            stage.setTitle("MSF - Gestión de Proveedores");
+            stage.setScene(new Scene(root));
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.showAndWait();
+
+            cargarTabla();
+        } catch (Exception ex) {
+            System.err.println(ex.getMessage());;
+        } {
+        }
+    }
 
     @FXML
     protected void listarTodasBases() {

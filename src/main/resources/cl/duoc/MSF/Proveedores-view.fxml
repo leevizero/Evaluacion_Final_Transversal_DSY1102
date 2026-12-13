@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="580.0" prefWidth="980.0" stylesheets="@estilos.css"
+            xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.MSF.controlador.ProveedoresController">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" styleClass="header-bar">
+            <Label styleClass="header-title" text="Gestión de Proveedores - MSF" />
+        </HBox>
+    </top>
+
+    <left>
+        <VBox prefWidth="310.0" spacing="8.0" styleClass="card-panel">
+            <BorderPane.margin>
+                <Insets bottom="15" left="20" right="10" top="15" />
+            </BorderPane.margin>
+
+            <Label styleClass="section-title" text="Datos del Proveedor" />
+
+            <Label text="RUT Empresa (sin puntos ni guion)" />
+            <TextField fx:id="textFieldRut" promptText="Ej. 76123451K" />
+
+            <Label text="Nombre o Razón Social" />
+            <TextField fx:id="textFieldNombre" promptText="Ej. Defensa Táctica Sur SpA" />
+
+            <Label text="Correo Electrónico" />
+            <TextField fx:id="textFieldCorreo" promptText="Ej. contacto@empresa.cl" />
+
+            <Label text="Teléfono (9 dígitos)" />
+            <TextField fx:id="textFieldTelefono" promptText="Ej. 987654321" />
+
+            <Label text="Rubro" />
+            <TextField fx:id="textFieldRubro" promptText="Ej. Armamento, Salud" />
+
+            <Label fx:id="labelMensajeForm" styleClass="error-label" wrapText="true" />
+
+            <Region VBox.vgrow="ALWAYS" />
+
+            <HBox spacing="8.0">
+                <Button maxWidth="Infinity" onAction="#registrarProveedor" text="Registrar" HBox.hgrow="ALWAYS" />
+                <Button maxWidth="Infinity" onAction="#modificarProveedor" styleClass="button-secondary" text="Modificar" HBox.hgrow="ALWAYS" />
+            </HBox>
+
+            <HBox spacing="8.0">
+                <Button maxWidth="Infinity" onAction="#eliminarProveedor" styleClass="button-danger" text="Eliminar" HBox.hgrow="ALWAYS" />
+                <Button maxWidth="Infinity" onAction="#limpiarFormulario" styleClass="button-secondary" text="Limpiar" HBox.hgrow="ALWAYS" />
+            </HBox>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="12.0">
+            <padding>
+                <Insets bottom="15" left="10" right="20" top="15" />
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="card-panel">
+                <Label text="Buscar proveedor:" />
+                <TextField fx:id="textFieldBuscar" promptText="Filtrar por RUT, nombre o rubro..." HBox.hgrow="ALWAYS" />
+            </HBox>
+
+            <TableView fx:id="tableViewProveedores" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="tableColumnRut" prefWidth="105" text="RUT" />
+                    <TableColumn fx:id="tableColumnNombre" prefWidth="185" text="Nombre" />
+                    <TableColumn fx:id="tableColumnCorreo" prefWidth="165" text="Correo" />
+                    <TableColumn fx:id="tableColumnTelefono" prefWidth="95" text="Teléfono" />
+                    <TableColumn fx:id="tableColumnRubro" prefWidth="115" text="Rubro" />
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="15.0" styleClass="status-bar">
+            <Label text="Total proveedores:" />
+            <Label fx:id="labelCantidadProveedores" style="-fx-font-weight: bold;" text="0" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button onAction="#cerrarVentana" styleClass="button-secondary" text="Volver a Bases" />
+        </HBox>
+    </bottom>
+</BorderPane>
