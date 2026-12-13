@@ -57,3 +57,27 @@ INSERT INTO msf_db.proveedores VALUES('76123451K', 'Defensa Táctica Sur SpA', '
 INSERT INTO msf_db.proveedores VALUES('772345674', 'Insumos Médicos Global Ltda', 'ventas@insumosglobal.cl', '912345678', 'Salud');
 INSERT INTO msf_db.proveedores VALUES('783456788', 'Constructora Bastión Ltda', 'obras@bastion.cl', '945678912', 'Infraestructura');
 INSERT INTO msf_db.proveedores VALUES('794567891', 'Ingeniería y Telecom Pacífico', 'proyectos@telecompacifico.cl', '956781234', 'Telecomunicaciones');
+
+INSERT INTO base VALUES('CMB-101', 'Combate', 'Base Vanguardia Alpha', 120, '2026-01-15', 85, 250000, 'Base construida', '76123451K');
+INSERT INTO base_combate VALUES('CMB-101', 40, 120, 25);
+
+INSERT INTO base VALUES('CMB-102', 'Combate', 'Fuerte Centinela Sur', 95, '2026-03-10', 60, 190000, 'En construcción', '76123451K');
+INSERT INTO base_combate VALUES('CMB-102', 30, 90, 18);
+
+INSERT INTO base VALUES('MED-201', 'Médica', 'Hospital de Campaña Cruz', 60, '2026-02-05', 10, 180000, 'Base construida', '772345674');
+INSERT INTO base_medica VALUES('MED-201', 150, 80, 12);
+
+INSERT INTO base VALUES('MED-202', 'Médica', 'Unidad Sanitaria Delta', 45, '2026-04-12', 5, 140000, 'Planos listos', '772345674');
+INSERT INTO base_medica VALUES('MED-202', 90, 50, 8);
+
+INSERT INTO base VALUES('ADM-301', 'Administrativo', 'Cuartel Logístico Central', 80, '2026-01-25', 20, 210000, 'Base construida', '783456788');
+INSERT INTO base_desarrollo VALUES('ADM-301', 250, 'Hormigón Armado');
+
+INSERT INTO base VALUES('ADM-302', 'Administrativo', 'Base Suministros Bastión', 50, '2026-05-01', 15, 160000, 'En construcción', '783456788');
+INSERT INTO base_desarrollo VALUES('ADM-302', 140, 'Acero Estructural');
+
+INSERT INTO base VALUES('INT-401', 'Inteligencia', 'Nodo de Escucha Pacífico', 40, '2026-02-20', 12, 300000, 'Base construida', '794567891');
+INSERT INTO base_inteligencia VALUES('INT-401', 35, 14, 28, 6);
+
+INSERT INTO base VALUES('INT-402', 'Inteligencia', 'Estación Radar Cóndor', 35, '2026-06-08', 8, 260000, 'Planos listos', '794567891');
+INSERT INTO base_inteligencia VALUES('INT-402', 24, 10, 20, 4);
