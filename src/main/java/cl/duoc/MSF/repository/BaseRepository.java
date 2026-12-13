@@ -54,6 +54,30 @@ public class BaseRepository {
             return ps.executeUpdate() == 1;
         }
     }
+    public boolean modificarProveedor(Proveedor p) throws SQLException {
+        String sql = "UPDATE proveedores SET nombre_proveedor=?, correo_proveedor=?, telefono=?, rubro=? WHERE rut_empresa=?";
+        try (Connection cone = conexion.getCone();
+             PreparedStatement ps = cone.prepareStatement(sql)) {
+
+            ps.setString(1, p.getNombreProveedor());
+            ps.setString(2, p.getCorreoProveedor());
+            ps.setString(3, p.getTelefono());
+            ps.setString(4, p.getRubro());
+            ps.setString(5, p.getRutEmpresa());
+
+            return ps.executeUpdate() == 1;
+        }
+    }
+    public boolean eliminarProveedor(String rutEmpresa) throws SQLException {
+        String sql = "DELETE FROM proveedores WHERE rut_empresa = ?";
+        try (Connection cone = conexion.getCone();
+             PreparedStatement ps = cone.prepareStatement(sql)) {
+
+            ps.setString(1, rutEmpresa);
+            return ps.executeUpdate() == 1;
+        }
+    }
+
 
     private int contarBasesActivasPorTipo(Connection cone, String tipoBase) throws SQLException {
         // Variante R3: cuenta las bases del tipo que NO están en el último estado ("Base construida")
