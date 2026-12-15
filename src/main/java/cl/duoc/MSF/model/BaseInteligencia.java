@@ -62,7 +62,7 @@ public class BaseInteligencia extends Base implements CalcularPrecio{
     }
 
     @Override
-    public double calcularPrecioFinal() {
+    public double calcularCostoOperativo() {
         if (cantidadAntenas>4){
             return getPrecioBase() + 50000;
         }

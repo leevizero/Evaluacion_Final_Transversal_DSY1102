@@ -52,7 +52,7 @@ public class BaseCombate extends Base implements CalcularPrecio {
     }
 
     @Override
-    public double calcularPrecioFinal() {
+    public double calcularCostoOperativo() {
         if (cantidadAntiBalas>6){
             return getPrecioBase()+20000;
         }

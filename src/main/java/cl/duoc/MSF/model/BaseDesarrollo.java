@@ -2,14 +2,14 @@ package cl.duoc.MSF.model;
 
 import java.time.LocalDate;
 
-public class BaseAdministrativo extends Base implements CalcularPrecio {
+public class BaseDesarrollo extends Base implements CalcularPrecio {
     private int capacidadComedor;
     private String materialesConstruccion;
 
-    public BaseAdministrativo() {
+    public BaseDesarrollo() {
     }
 
-    public BaseAdministrativo(String codigo, int precioBase, String nombreBase, String estadoConstruccion, int cantidadNucleos, int cantidadArmamento, LocalDate fechaConstruccion, Proveedor proveedor, int capacidadComedor, String materialesConstruccion) {
+    public BaseDesarrollo(String codigo, int precioBase, String nombreBase, String estadoConstruccion, int cantidadNucleos, int cantidadArmamento, LocalDate fechaConstruccion, Proveedor proveedor, int capacidadComedor, String materialesConstruccion) {
         super(codigo, precioBase, nombreBase, estadoConstruccion, cantidadNucleos, cantidadArmamento, fechaConstruccion, proveedor);
         this.capacidadComedor = capacidadComedor;
         this.materialesConstruccion = materialesConstruccion;
@@ -43,7 +43,7 @@ public class BaseAdministrativo extends Base implements CalcularPrecio {
     }
 
     @Override
-    public double calcularPrecioFinal() {
+    public double calcularCostoOperativo() {
         if (capacidadComedor>200){
             return getPrecioBase() + 30000;
         }

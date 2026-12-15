@@ -124,7 +124,7 @@ public class BaseRepository {
                 ps.setString(1, b.getCodigo());
                 ps.setString(2, b.getTipo());
                 ps.setString(3, b.getNombreBase());
-                ps.setInt(4, b.getCantidadNucleos());
+                ps.setInt(4, b.getCantidadSoldados());
                 ps.setDate(5, Date.valueOf(b.getFechaConstruccion()));
                 ps.setInt(6, b.getCantidadArmamento());
                 ps.setInt(7, b.getPrecioBase());
@@ -168,7 +168,7 @@ public class BaseRepository {
             try (PreparedStatement ps = cone.prepareStatement(sqlBase)) {
                 ps.setString(1, b.getTipo());
                 ps.setString(2, b.getNombreBase());
-                ps.setInt(3, b.getCantidadNucleos());
+                ps.setInt(3, b.getCantidadSoldados());
                 ps.setDate(4, Date.valueOf(b.getFechaConstruccion()));
                 ps.setInt(5, b.getCantidadArmamento());
                 ps.setInt(6, b.getPrecioBase());
@@ -264,7 +264,7 @@ public class BaseRepository {
                 ps.setInt(4, bm.getCantidadMaquinasOxigeno());
                 return ps.executeUpdate() == 1;
             }
-        } else if (b instanceof BaseAdministrativo ba) {
+        } else if (b instanceof BaseDesarrollo ba) {
             String sql = "INSERT INTO base_desarrollo(codigo, capacidad_comedor, material_construccion) VALUES(?,?,?)";
             try (PreparedStatement ps = cone.prepareStatement(sql)) {
                 ps.setString(1, ba.getCodigo());
@@ -305,7 +305,7 @@ public class BaseRepository {
                 ps.setString(4, bm.getCodigo());
                 return ps.executeUpdate() == 1;
             }
-        } else if (b instanceof BaseAdministrativo ba) {
+        } else if (b instanceof BaseDesarrollo ba) {
             String sql = "UPDATE base_desarrollo SET capacidad_comedor=?, material_construccion=? WHERE codigo=?";
             try (PreparedStatement ps = cone.prepareStatement(sql)) {
                 ps.setInt(1, ba.getCapacidadComedor());
@@ -391,7 +391,7 @@ public class BaseRepository {
                 ps.setString(1, codigo);
                 try (ResultSet rsHija = ps.executeQuery()) {
                     if (rsHija.next()) {
-                        return new BaseAdministrativo(codigo, precioBase, nombreBase, estadoConstruccion, cantidadSoldados, cantidadArmamento, fechaConstruccion, proveedor,
+                        return new BaseDesarrollo(codigo, precioBase, nombreBase, estadoConstruccion, cantidadSoldados, cantidadArmamento, fechaConstruccion, proveedor,
                                 rsHija.getInt("capacidad_comedor"),
                                 rsHija.getString("material_construccion"));
                     }

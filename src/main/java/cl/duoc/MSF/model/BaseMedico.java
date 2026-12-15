@@ -55,7 +55,7 @@ public class BaseMedico extends Base implements CalcularPrecio{
     }
 
     @Override
-    public double calcularPrecioFinal() {
+    public double calcularCostoOperativo() {
         if (cantidadMedicamentos >= 20){
              return getPrecioBase() + 15000;
         }

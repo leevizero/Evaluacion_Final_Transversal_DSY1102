@@ -84,7 +84,7 @@ public class FormularioBaseController {
             comboBoxTipo.setDisable(true);
 
             textFieldNombreBase.setText(baseAEditar.getNombreBase());
-            textFieldCantidadSoldados.setText(String.valueOf(baseAEditar.getCantidadNucleos()));
+            textFieldCantidadSoldados.setText(String.valueOf(baseAEditar.getCantidadSoldados()));
             textFieldFechaConstruccion.setText(String.valueOf(baseAEditar.getFechaConstruccion()));
             textFieldCantidadArmamento.setText(String.valueOf(baseAEditar.getCantidadArmamento()));
             textFieldPrecioBase.setText(String.valueOf(baseAEditar.getPrecioBase()));
@@ -103,7 +103,7 @@ public class FormularioBaseController {
                 textFieldMedicamentos.setText(String.valueOf(bm.getCantidadMedicamentos()));
                 textFieldCapacidadAtencion.setText(String.valueOf(bm.getCapacidadAtencion()));
                 textFieldMaquinasOxigeno.setText(String.valueOf(bm.getCantidadMaquinasOxigeno()));
-            } else if (baseAEditar instanceof BaseAdministrativo ba) {
+            } else if (baseAEditar instanceof BaseDesarrollo ba) {
                 comboBoxTipo.setValue("Administrativo");
                 vboxAdministrativo.setDisable(false);
                 textFieldCapacidadComedor.setText(String.valueOf(ba.getCapacidadComedor()));
@@ -271,7 +271,7 @@ public class FormularioBaseController {
                     labelMensajeForm.setText("La capacidad del comedor debe ser mayor a 0.");
                     return null;
                 }
-                return new BaseAdministrativo(codigo, precioBase, nombreBase, estado, soldados, armamento, fecha, proveedor, comedor, materiales);
+                return new BaseDesarrollo(codigo, precioBase, nombreBase, estado, soldados, armamento, fecha, proveedor, comedor, materiales);
             }
             case "Inteligencia" -> {
                 if (textFieldComputadores.getText().isBlank() || textFieldEspias.getText().isBlank() || textFieldRadios.getText().isBlank() || textFieldAntenas.getText().isBlank()) {

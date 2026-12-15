@@ -7,7 +7,7 @@ public abstract class Base implements CalcularPrecio {
     private int precioBase;
     private String nombreBase;
     private String estadoConstruccion;
-    private int cantidadNucleos;
+    private int cantidadSoldados;
     private int cantidadArmamento;
     private LocalDate fechaConstruccion;
     private Proveedor proveedor;
@@ -16,12 +16,12 @@ public abstract class Base implements CalcularPrecio {
         this.estadoConstruccion = "Planos listos";
     }
 
-    public Base(String codigo, int precioBase, String nombreBase, String estadoConstruccion, int cantidadNucleos, int cantidadArmamento, LocalDate fechaConstruccion, Proveedor proveedor) {
+    public Base(String codigo, int precioBase, String nombreBase, String estadoConstruccion, int cantidadSoldados, int cantidadArmamento, LocalDate fechaConstruccion, Proveedor proveedor) {
         this.codigo = codigo;
         this.precioBase = precioBase;
         this.nombreBase = nombreBase;
         this.estadoConstruccion = estadoConstruccion;
-        this.cantidadNucleos = cantidadNucleos;
+        this.cantidadSoldados = cantidadSoldados;
         this.cantidadArmamento = cantidadArmamento;
         this.fechaConstruccion = fechaConstruccion;
         this.proveedor = proveedor;
@@ -30,7 +30,7 @@ public abstract class Base implements CalcularPrecio {
     public abstract String getTipo();
 
     public double calcularPrecioFinal(double porcentajeDescuento) {
-        double total = calcularPrecioFinal();
+        double total = calcularCostoOperativo();
         if (porcentajeDescuento > 0 && porcentajeDescuento <= 100) {
             return total - (total * (porcentajeDescuento / 100.0));
         }
@@ -38,7 +38,7 @@ public abstract class Base implements CalcularPrecio {
     }
 
     public double getPrecioFinal() {
-        return calcularPrecioFinal();
+        return calcularCostoOperativo();
     }
 
     public String getCodigo() { return codigo; }
@@ -53,8 +53,8 @@ public abstract class Base implements CalcularPrecio {
     public String getEstadoConstruccion() { return estadoConstruccion; }
     public void setEstadoConstruccion(String estadoConstruccion) { this.estadoConstruccion = estadoConstruccion; }
 
-    public int getCantidadNucleos() { return cantidadNucleos; }
-    public void setCantidadNucleos(int cantidadNucleos) { this.cantidadNucleos = cantidadNucleos; }
+    public int getCantidadSoldados() { return cantidadSoldados; }
+    public void setCantidadSoldados(int cantidadSoldados) { this.cantidadSoldados = cantidadSoldados; }
 
     public int getCantidadArmamento() { return cantidadArmamento; }
     public void setCantidadArmamento(int cantidadArmamento) { this.cantidadArmamento = cantidadArmamento; }
