@@ -41,7 +41,7 @@
                     <TableColumn fx:id="tableColumnTipo" prefWidth="105" text="Tipo" />
                     <TableColumn fx:id="tableColumnNombreBase" prefWidth="140" text="Nombre" />
                     <TableColumn fx:id="tableColumnProveedor" prefWidth="170" text="Proveedor" />
-                    <TableColumn fx:id="tableColumnCantidadNucleos" prefWidth="80" text="Soldados" />
+                    <TableColumn fx:id="tableColumnCantidadSoldados" prefWidth="80" text="Soldados" />
                     <TableColumn fx:id="tableColumnCantidadArmamento" prefWidth="90" text="Armamento" />
                     <TableColumn fx:id="tableColumnFechaConstruccion" prefWidth="100" text="Fecha" />
                     <TableColumn fx:id="tableColumnEstadoConstruccion" prefWidth="120" text="Estado" />

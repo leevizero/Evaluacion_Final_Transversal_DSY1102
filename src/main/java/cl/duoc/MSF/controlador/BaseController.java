@@ -30,7 +30,7 @@ public class BaseController {
     @FXML private TableColumn<Base, String> tableColumnTipo;
     @FXML private TableColumn<Base, String> tableColumnNombreBase;
     @FXML private TableColumn<Base, Proveedor> tableColumnProveedor;
-    @FXML private TableColumn<Base, Integer> tableColumnCantidadNucleos;
+    @FXML private TableColumn<Base, Integer> tableColumnCantidadSoldados;
     @FXML private TableColumn<Base, Integer> tableColumnCantidadArmamento;
     @FXML private TableColumn<Base, LocalDate> tableColumnFechaConstruccion;
     @FXML private TableColumn<Base, String> tableColumnEstadoConstruccion;
@@ -79,7 +79,7 @@ public class BaseController {
         tableColumnTipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
         tableColumnNombreBase.setCellValueFactory(new PropertyValueFactory<>("nombreBase"));
         tableColumnProveedor.setCellValueFactory(new PropertyValueFactory<>("proveedor"));
-        tableColumnCantidadNucleos.setCellValueFactory(new PropertyValueFactory<>("cantidadNucleos"));
+        tableColumnCantidadSoldados.setCellValueFactory(new PropertyValueFactory<>("cantidadSoldados"));
         tableColumnCantidadArmamento.setCellValueFactory(new PropertyValueFactory<>("cantidadArmamento"));
         tableColumnFechaConstruccion.setCellValueFactory(new PropertyValueFactory<>("fechaConstruccion"));
         tableColumnEstadoConstruccion.setCellValueFactory(new PropertyValueFactory<>("estadoConstruccion"));
